@@ -1,7 +1,7 @@
 <?php
 namespace  App\Models;
 use CodeIgniter\Model;
-class EmployeeModel extends model
+class LibraryModel extends Model
 {
     protected $table = 'users';
     protected $primaryKey = 'user_id';
@@ -11,7 +11,7 @@ class EmployeeModel extends model
     protected $updatedField = 'updated_at';
     protected $allowedFields = [
         'user_name',
-        'user_email',
+        'user-email',
         'user_password',
         'created_at',
         'updated_at',

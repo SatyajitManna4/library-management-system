@@ -47,15 +47,15 @@
     </div> -->
 
      <div class="form-floating">
-      <input type="name" class="form-control" id="floatingInput" placeholder="enter your name">
+      <input type="text" name="user_name" class="form-control" id="floatingInput" placeholder="enter your name" required>
       <label for="floatingInput">Enter Your Name</label>
     </div>
     <div class="form-floating">
-      <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+      <input type="email" name="user-email" class="form-control" id="floatingInput" placeholder="name@example.com" required>
       <label for="floatingInput">Email address</label>
     </div>
     <div class="form-floating">
-      <input type="password" class="form-control" id="floatingPassword" placeholder="Password">
+      <input type="password" name="user_password" class="form-control" id="floatingPassword" placeholder="Password" required> 
       <label for="floatingPassword">Password</label>
     </div>
     

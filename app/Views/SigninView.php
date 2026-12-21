@@ -26,8 +26,11 @@
     </style>
 </head>
 <body>
+      <?php if (session()->getFlashdata('error')): ?>
+                    <div class="alert alert-danger"><?= esc(session()->getFlashdata('error')) ?></div>
+                <?php endif; ?>
     <div class="signin">
-        <form>
+        <form action="<?= base_url('signin') ?>" method="post">
     <!-- <img class="mb-4" src="/docs/5.0/assets/brand/bootstrap-logo.svg" alt="" width="72" height="57"> -->
     <h1 class="h3 mb-3 fw-normal">Please sign in</h1>
 
@@ -45,7 +48,7 @@
       <label for="floatingPassword">Password</label>
     </div>
     
-    <div class="btn-group">
+    <!-- <div class="btn-group">
   <button type="button" class="btn btn-danger dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
     Action
   </button>
@@ -54,7 +57,7 @@
     <li><a class="dropdown-item" href="#">user</a></li>
 
      </ul>
-</div>
+</div> -->
     <br>
     <div class="checkbox mb-3">
       <label>
