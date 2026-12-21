@@ -31,6 +31,14 @@
     <div class="signup">
         <form>
     <!-- <img class="mb-4" src="/docs/5.0/assets/brand/bootstrap-logo.svg" alt="" width="72" height="57"> -->
+     <div class="mb-3">
+                <label for="role" class="form-label">Choose Role</label>
+                <select id="role" name="role" class="form-select" required>
+                  <option value="reader" selected>Reader</option>
+                  <option value="librarian">Librarian</option>
+                </select>
+    </div>
+
     <h1 class="h3 mb-3 fw-normal">Create an Account</h1>
 
     <!-- <div class="role-tabs" role="tablist" aria-label="Account type">

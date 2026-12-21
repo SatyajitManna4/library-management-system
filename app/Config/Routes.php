@@ -5,6 +5,11 @@ use CodeIgniter\Router\RouteCollection;
 
 /** @var RouteCollection $routes */
 $routes->get('/', 'Home::index');
-$routes->get('signin','LibraryController::signin');
+$routes->get('signin','AuthController::signin');
 
-$routes->get('signup','LibraryController::signup');
+$routes->get('signup','AuthController::signup');
+$routes->post('signup/post','AuthController::store');
+
+$routes->get('reader','ReaderCotroller::reader');
+
+$routes->get('librarian','LibrarianController::librarian');
