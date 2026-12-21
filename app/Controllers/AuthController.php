@@ -18,10 +18,16 @@ class AuthController extends BaseController
                 session()->set([
                     'user_id' => $user['user_id'],
                     'role_id' =>$user['role_id'],
-                     'isLoggedIn' => true,
+                     'logged_in' => true,
                 
                 ]);
                 return redirect()->to($user['role_id']=== 2 ? site_url('librarian'):site_url('reader'));
+                // if(session()->get('logged_in')=== true && session()->get('role_id')=== 2){
+                //     return redirect()->to(site_url('librarian'));
+                // }
+                // else{
+                //     return redirect()->to(site_url('reader'));
+                // }
             }
             return redirect()->back()->withInput()->with('error', 'Invalid email or password.');
 

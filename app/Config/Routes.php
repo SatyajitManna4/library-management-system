@@ -10,6 +10,6 @@ $routes->post('signin','AuthController::auth');
 $routes->get('signup','AuthController::signup');
 $routes->post('signup-post','AuthController::store');
 
-$routes->get('reader','ReaderCotroller::reader');
+$routes->get('reader','ReaderController::reader');
 
 $routes->get('librarian','LibrarianController::librarian');
