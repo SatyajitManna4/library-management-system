@@ -28,8 +28,8 @@
 </head>
 <body>
     <h2>hello</h2>
-    <div class="signup">
-        <form>
+    <div class="signup"> 
+        <form action="<?=base_url('signup-post') ?>" method="post">
     <!-- <img class="mb-4" src="/docs/5.0/assets/brand/bootstrap-logo.svg" alt="" width="72" height="57"> -->
      <div class="mb-3">
                 <label for="role" class="form-label">Choose Role</label>

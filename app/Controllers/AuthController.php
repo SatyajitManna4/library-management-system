@@ -39,13 +39,14 @@ class AuthController extends BaseController
     {
          $requestedRole = $this->request->getPost('user_role') ?: 'reader';
         $isLibrarianRequest = ($requestedRole === 'librarian');
-
+        $role_id = ($requestedRole === 'librarian') ? 2 : 1;
         $userModel = new LibraryModel();
         $userModel =insert(
             [
                 'user_name' => $this->request->getPost('user_name'),
                 'user_email' => $this->request->getPost('user_email'),
-                'user_password' => password_hash($this->request->getPost('user_password'),PASSWORD_DEFAULT),   
+                'user_password' => password_hash($this->request->getPost('user_password'),PASSWORD_DEFAULT), 
+                'role_id' => $role_id,
 
             ]
         );

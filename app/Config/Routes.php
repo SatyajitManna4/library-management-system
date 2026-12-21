@@ -8,7 +8,7 @@ $routes->get('/', 'Home::index');
 $routes->get('signin','AuthController::signin');
 
 $routes->get('signup','AuthController::signup');
-$routes->post('signup/post','AuthController::store');
+$routes->post('signup-post','AuthController::store');
 
 $routes->get('reader','ReaderCotroller::reader');
 
