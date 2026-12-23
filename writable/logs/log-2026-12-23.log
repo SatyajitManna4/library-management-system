@@ -31,3 +31,117 @@ DEBUG - 2026-12-23 05:36:19 --> Session: Class initialized using 'CodeIgniter\Se
 DEBUG - 2026-12-23 05:37:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
 DEBUG - 2026-12-23 05:37:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
 DEBUG - 2026-12-23 05:50:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-23 06:15:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-23 06:15:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-23 06:16:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-23 06:17:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-23 06:17:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-23 06:57:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-12-23 07:10:50 --> Unknown column 'created_at' in 'book_suggestion'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 331.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(331): mysqli->query('ALTER TABLE `book_suggestion`
+	MODIFY `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	MODIFY `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	MODIFY `deleted_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(928): CodeIgniter\Database\MySQLi\Connection->execute('ALTER TABLE `book_suggestion`
+	MODIFY `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	MODIFY `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	MODIFY `deleted_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP')
+ 3 SYSTEMPATH\Database\BaseConnection.php(845): CodeIgniter\Database\BaseConnection->simpleQuery('ALTER TABLE `book_suggestion`
+	MODIFY `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	MODIFY `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	MODIFY `deleted_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP')
+ 4 SYSTEMPATH\Database\Forge.php(842): CodeIgniter\Database\BaseConnection->query('ALTER TABLE `book_suggestion`
+	MODIFY `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	MODIFY `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	MODIFY `deleted_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP')
+ 5 APPPATH\Database\Migrations\2026-12-23-070739_Addcoloumn.php(30): CodeIgniter\Database\Forge->modifyColumn('book_suggestion', [...])
+ 6 SYSTEMPATH\Database\MigrationRunner.php(1024): App\Database\Migrations\Addcoloumn->up()
+ 7 SYSTEMPATH\Database\MigrationRunner.php(202): CodeIgniter\Database\MigrationRunner->migrate('up', Object(stdClass))
+ 8 SYSTEMPATH\Commands\Database\Migrate.php(89): CodeIgniter\Database\MigrationRunner->latest(null)
+ 9 SYSTEMPATH\CLI\SignalTrait.php(243): CodeIgniter\Commands\Database\Migrate::{closure:CodeIgniter\Commands\Database\Migrate::run():88}()
+10 SYSTEMPATH\Commands\Database\Migrate.php(88): CodeIgniter\Commands\Database\Migrate->withSignalsBlocked(Object(Closure))
+11 SYSTEMPATH\CLI\Commands.php(72): CodeIgniter\Commands\Database\Migrate->run([])
+12 SYSTEMPATH\CLI\Console.php(45): CodeIgniter\CLI\Commands->run('migrate', [])
+13 SYSTEMPATH\Boot.php(461): CodeIgniter\CLI\Console->run()
+14 SYSTEMPATH\Boot.php(183): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+15 ROOTPATH\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+DEBUG - 2026-12-23 08:46:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-23 08:48:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-23 08:50:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-12-23 08:50:39 --> Column 'created_at' cannot be null
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 331.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(331): mysqli->query('INSERT INTO `users` (`created_at`, `updated_at`) VALUES (NULL, \'2026-12-23 08:50:38\')', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(928): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `users` (`created_at`, `updated_at`) VALUES (NULL, \'2026-12-23 08:50:38\')')
+ 3 SYSTEMPATH\Database\BaseConnection.php(845): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `users` (`created_at`, `updated_at`) VALUES (NULL, \'2026-12-23 08:50:38\')')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(2363): CodeIgniter\Database\BaseConnection->query('INSERT INTO `users` (`created_at`, `updated_at`) VALUES (:created_at:, :updated_at:)', [...], false)
+ 5 SYSTEMPATH\Model.php(358): CodeIgniter\Database\BaseBuilder->insert()
+ 6 SYSTEMPATH\BaseModel.php(899): CodeIgniter\Model->doInsert([...])
+ 7 SYSTEMPATH\Model.php(671): CodeIgniter\BaseModel->insert([...], false)
+ 8 SYSTEMPATH\BaseModel.php(752): CodeIgniter\Model->insert([...], false)
+ 9 APPPATH\Controllers\ReaderController.php(53): CodeIgniter\BaseModel->save([...])
+10 SYSTEMPATH\CodeIgniter.php(976): App\Controllers\ReaderController->storeReader()
+11 SYSTEMPATH\CodeIgniter.php(522): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReaderController))
+12 SYSTEMPATH\CodeIgniter.php(365): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(434): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(73): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\sourav-demo_library\\public\\index.php')
+CRITICAL - 2026-12-23 08:50:39 --> CodeIgniter\Database\Exceptions\DatabaseException: Column 'created_at' cannot be null
+[Method: POST, Route: reader-form-submit]
+in SYSTEMPATH\Database\BaseConnection.php on line 883.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(2363): CodeIgniter\Database\BaseConnection->query('INSERT INTO `users` (`created_at`, `updated_at`) VALUES (:created_at:, :updated_at:)', [...], false)
+ 2 SYSTEMPATH\Model.php(358): CodeIgniter\Database\BaseBuilder->insert()
+ 3 SYSTEMPATH\BaseModel.php(899): CodeIgniter\Model->doInsert([...])
+ 4 SYSTEMPATH\Model.php(671): CodeIgniter\BaseModel->insert([...], false)
+ 5 SYSTEMPATH\BaseModel.php(752): CodeIgniter\Model->insert([...], false)
+ 6 APPPATH\Controllers\ReaderController.php(53): CodeIgniter\BaseModel->save([...])
+ 7 SYSTEMPATH\CodeIgniter.php(976): App\Controllers\ReaderController->storeReader()
+ 8 SYSTEMPATH\CodeIgniter.php(522): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReaderController))
+ 9 SYSTEMPATH\CodeIgniter.php(365): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(434): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(73): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\sourav-demo_library\\public\\index.php')
+CRITICAL - 2026-12-23 08:50:39 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Column 'created_at' cannot be null
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 345.
+ 1 SYSTEMPATH\Database\BaseConnection.php(928): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `users` (`created_at`, `updated_at`) VALUES (NULL, \'2026-12-23 08:50:38\')')
+ 2 SYSTEMPATH\Database\BaseConnection.php(845): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `users` (`created_at`, `updated_at`) VALUES (NULL, \'2026-12-23 08:50:38\')')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(2363): CodeIgniter\Database\BaseConnection->query('INSERT INTO `users` (`created_at`, `updated_at`) VALUES (:created_at:, :updated_at:)', [...], false)
+ 4 SYSTEMPATH\Model.php(358): CodeIgniter\Database\BaseBuilder->insert()
+ 5 SYSTEMPATH\BaseModel.php(899): CodeIgniter\Model->doInsert([...])
+ 6 SYSTEMPATH\Model.php(671): CodeIgniter\BaseModel->insert([...], false)
+ 7 SYSTEMPATH\BaseModel.php(752): CodeIgniter\Model->insert([...], false)
+ 8 APPPATH\Controllers\ReaderController.php(53): CodeIgniter\BaseModel->save([...])
+ 9 SYSTEMPATH\CodeIgniter.php(976): App\Controllers\ReaderController->storeReader()
+10 SYSTEMPATH\CodeIgniter.php(522): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReaderController))
+11 SYSTEMPATH\CodeIgniter.php(365): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 SYSTEMPATH\Boot.php(434): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH\Boot.php(73): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+14 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+15 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\sourav-demo_library\\public\\index.php')
+CRITICAL - 2026-12-23 08:50:39 --> [Caused by] mysqli_sql_exception: Column 'created_at' cannot be null
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 331.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(331): mysqli->query('INSERT INTO `users` (`created_at`, `updated_at`) VALUES (NULL, \'2026-12-23 08:50:38\')', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(928): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `users` (`created_at`, `updated_at`) VALUES (NULL, \'2026-12-23 08:50:38\')')
+ 3 SYSTEMPATH\Database\BaseConnection.php(845): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `users` (`created_at`, `updated_at`) VALUES (NULL, \'2026-12-23 08:50:38\')')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(2363): CodeIgniter\Database\BaseConnection->query('INSERT INTO `users` (`created_at`, `updated_at`) VALUES (:created_at:, :updated_at:)', [...], false)
+ 5 SYSTEMPATH\Model.php(358): CodeIgniter\Database\BaseBuilder->insert()
+ 6 SYSTEMPATH\BaseModel.php(899): CodeIgniter\Model->doInsert([...])
+ 7 SYSTEMPATH\Model.php(671): CodeIgniter\BaseModel->insert([...], false)
+ 8 SYSTEMPATH\BaseModel.php(752): CodeIgniter\Model->insert([...], false)
+ 9 APPPATH\Controllers\ReaderController.php(53): CodeIgniter\BaseModel->save([...])
+10 SYSTEMPATH\CodeIgniter.php(976): App\Controllers\ReaderController->storeReader()
+11 SYSTEMPATH\CodeIgniter.php(522): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReaderController))
+12 SYSTEMPATH\CodeIgniter.php(365): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(434): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(73): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\sourav-demo_library\\public\\index.php')
+DEBUG - 2026-12-23 08:52:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-23 08:52:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-23 08:53:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-23 08:53:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-23 08:53:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-23 08:53:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-23 08:53:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.

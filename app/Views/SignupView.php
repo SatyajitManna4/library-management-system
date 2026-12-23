@@ -33,7 +33,7 @@
     <!-- <img class="mb-4" src="/docs/5.0/assets/brand/bootstrap-logo.svg" alt="" width="72" height="57"> -->
      <div class="mb-3">
                 <label for="role" class="form-label">Choose Role</label>
-                <select id="role" name="role" class="form-select" required>
+                <select id="role" name="user_role" class="form-select" required>
                   <option value="reader" selected>Reader</option>
                   <option value="librarian">Librarian</option>
                 </select>

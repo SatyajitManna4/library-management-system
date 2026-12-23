@@ -24,5 +24,10 @@
     </div>
   </div>
 </nav>
+            <?php
+                if (session()->getFlashdata('status')) {
+                    echo "<h2 style='color : green'>" . esc(session()->getFlashdata('status')) . "</h2>";
+                }
+            ?>
 </body>
 </html>

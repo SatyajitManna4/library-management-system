@@ -30,7 +30,7 @@
 <body>
     <h2>Suggestion Form</h2>
     <div class="suggestion">
-    <form class="row g-3">
+    <form class="row g-3" action="<?= base_url('reader-form-submit')?>" method="post">
   <div class="col-md-6">
     <label for="inputBook" class="form-label">Book Name</label>
     <input name="book" type="text" class="form-control" id="inputBook">
