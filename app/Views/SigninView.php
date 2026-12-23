@@ -26,25 +26,43 @@
     </style>
 </head>
 <body>
-      <?php if (session()->getFlashdata('error')): ?>
-                    <div class="alert alert-danger"><?= esc(session()->getFlashdata('error')) ?></div>
-                <?php endif; ?>
+
     <div class="signin">
         <form action="<?= base_url('signin') ?>" method="post">
+          <?= csrf_field() ?>
     <!-- <img class="mb-4" src="/docs/5.0/assets/brand/bootstrap-logo.svg" alt="" width="72" height="57"> -->
     <h1 class="h3 mb-3 fw-normal">Please sign in</h1>
 
-    <!-- <div class="role-tabs" role="tablist" aria-label="Account type">
-        <button type="button" role="tab" aria-selected="true" data-role="admin">Librarian</button>
-        <button type="button" role="tab" aria-selected="false" data-role="reader">Reader/button>
-    </div> -->
+      <?php if (session()->getFlashdata('error')): ?>
+                <div class="alert alert-danger" role="alert">
+                    <?= esc(session()->getFlashdata('error')) ?>
+                </div>
+            <?php endif; ?>
+
+            <?php $errors = session()->getFlashdata('errors') ?? []; ?>
+                <?php if (! empty($errors)): ?>
+                    <div class="alert alert-danger" role="alert">
+                        <ul class="mb-0">
+                            <?php foreach ($errors as $error): ?>
+                                <li><?= esc($error) ?></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
+                <?php endif; ?>
 
     <div class="form-floating">
-      <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+      <input type="email" name="user-email" class="form-control <?= isset($errors['user-email']) ? 'is-invalid' : '' ?>" value="<?= esc(old('user-email')) ?>" id="floatingInput" placeholder="name@example.com">
+      <?php if (isset($errors['user-email'])): ?>
+                        <small class="text-danger"><?= esc($errors['user-email']) ?></small>
+                    <?php endif; ?>
       <label for="floatingInput">Email address</label>
     </div>
+
     <div class="form-floating">
-      <input type="password" class="form-control" id="floatingPassword" placeholder="Password">
+      <input type="password" name="user_password" class="form-control <?= isset($errors['user_password']) ? 'is-invalid' : '' ?>" value="<?= esc(old('user_password')) ?>" id="floatingPassword" placeholder="Password">
+      <?php if (isset($errors['user_password'])): ?>
+                        <small class="text-danger"><?= esc($errors['user_password']) ?></small>
+                    <?php endif; ?>
       <label for="floatingPassword">Password</label>
     </div>
     

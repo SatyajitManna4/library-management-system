@@ -8,4 +8,8 @@ class ReaderController extends BaseController
     {
         return view('ReaderView');
     } 
+    public function suggestion()
+    {
+        return view('SuggestionForm');
+    }
 }

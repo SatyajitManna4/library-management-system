@@ -11,5 +11,6 @@ $routes->get('signup','AuthController::signup');
 $routes->post('signup-post','AuthController::store');
 
 $routes->get('reader','ReaderController::reader');
+$routes->get('reader-form','ReaderController::suggestion');
 
 $routes->get('librarian','LibrarianController::librarian');

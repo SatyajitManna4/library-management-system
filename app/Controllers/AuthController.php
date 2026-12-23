@@ -11,25 +11,35 @@ class AuthController extends BaseController
 
     public function auth()
     {
+        $rules=[
+                'user-email' => 'required|valid_email',
+                'user_password' => 'required|min_length[6]'
+        ];
+        if(!$this->validate($rules))
+            {
+                return redirect()->back()->withInput()->with('errors',$this->validator->getErrors());
+            }
+
         $userModel = new LibraryModel();
         $user = $userModel->where('user-email',$this->request->getPost('user-email'))->first();
-        if($user && password_verify($this->request->getPost('user_password'),$user['user_password']))
+
+        if(!$user || !password_verify($this->request->getPost('user_password'),$user['user_password']))
             {
+                return redirect()->back()->withInput()->with('error','invalid email or password');
+            }
+
                 session()->set([
                     'user_id' => $user['user_id'],
                     'role_id' =>$user['role_id'],
-                     'logged_in' => true,
+                     'islogged_in' => true,
                 
                 ]);
-                return redirect()->to($user['role_id']=== 2 ? site_url('librarian'):site_url('reader'));
-                // if(session()->get('logged_in')=== true && session()->get('role_id')=== 2){
-                //     return redirect()->to(site_url('librarian'));
-                // }
-                // else{
-                //     return redirect()->to(site_url('reader'));
-                // }
-            }
-            return redirect()->back()->withInput()->with('error', 'Invalid email or password.');
+                if((int) $user['role_id']==2)
+                    {
+                        return redirect()->to('librarian');
+                    }
+                
+                    return redirect()->to('reader');
 
     }
     public function signup()
@@ -52,7 +62,7 @@ class AuthController extends BaseController
         $role_id = ($requestedRole === 'librarian') ? 2 : 1;
         
         $userModel ->insert(
-            $data=[
+            [
                 'user_name' => $this->request->getPost('user_name'),
                 'user-email' => $this->request->getPost('user-email'),
                 'user_password' => password_hash($this->request->getPost('user_password'),PASSWORD_DEFAULT), 
@@ -63,4 +73,3 @@ class AuthController extends BaseController
         return redirect()->to(base_url('/'));
     }
 }
-?>
