@@ -2,9 +2,9 @@
 namespace App\Controllers;
 
 use App\Models\LibraryModel;
-class ReaderController extends BaseController
+class LibrarianController extends BaseController
 {
-    public function libarrian()
+    public function librarian()
     {
         return view('LibrarianView');
     } 

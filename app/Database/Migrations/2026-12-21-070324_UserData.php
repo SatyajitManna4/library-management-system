@@ -48,7 +48,8 @@ class UserData extends Migration
 
             'deleted_at' =>[
                'type'=>'TIMESTAMP',
-                'default'=> new RawSql('CURRENT_TIMESTAMP'),
+               'null'=> true,
+               'default'=> null,
             ],
 
             'role_id' =>[

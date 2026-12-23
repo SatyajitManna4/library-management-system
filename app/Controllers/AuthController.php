@@ -6,7 +6,7 @@ class AuthController extends BaseController
 {
     public function signin()
     {
-        return view('signinView');
+        return view('SigninView');
     }
 
     public function auth()

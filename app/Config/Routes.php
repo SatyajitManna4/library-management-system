@@ -5,6 +5,7 @@ use CodeIgniter\Router\RouteCollection;
 
 /** @var RouteCollection $routes */
 $routes->get('/', 'AuthController::signin');
+$routes->get('signin', 'AuthController::signin');
 $routes->post('signin','AuthController::auth');
 
 $routes->get('signup','AuthController::signup');
