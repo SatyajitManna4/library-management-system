@@ -6,7 +6,19 @@ class ReaderController extends BaseController
 {
     public function reader()
     {
-        return view('ReaderView');
+        $session = session();
+
+        if (! $session->get('islogged_in') || ! $session->get('user_id')) {
+            return redirect()->to(site_url('signin'))->with('error', 'Please sign in to view your suggestions.');
+        }
+
+        $model = new BookSuggestionModel();
+        $suggestions = $model
+            ->where('user_id', (int) $session->get('user_id'))
+            ->orderBy('book_id', 'DESC')
+            ->findAll();
+
+        return view('ReaderView', ['suggestions' => $suggestions]);
     } 
 
     public function storeReader()

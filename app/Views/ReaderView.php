@@ -29,5 +29,43 @@
                     echo "<h2 style='color : green'>" . esc(session()->getFlashdata('status')) . "</h2>";
                 }
             ?>
+
+    <div class="container mt-4">
+        <h3>My Book Suggestions</h3>
+        <?php if (! empty($suggestions)): ?>
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered">
+                    <thead>
+                        <tr>
+                            <th scope="col">Book ID</th>
+                            <th scope="col">Book Name</th>
+                            <th scope="col">Publisher</th>
+                            <th scope="col">Language</th>
+                            <th scope="col">Author</th>
+                            <th scope="col">Suggestion</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Submitted At</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($suggestions as $row): ?>
+                            <tr>
+                                <th scope="row"><?= esc($row['book_id']) ?></th>
+                                <td><?= esc($row['book_name']) ?></td>
+                                <td><?= esc($row['book_publisher']) ?></td>
+                                <td><?= esc($row['book_language']) ?></td>
+                                <td><?= esc($row['book_author']) ?></td>
+                                <td><?= esc($row['book_suggestion']) ?></td>
+                                <td><?= esc(ucfirst($row['book_status'])) ?></td>
+                                <td><?= esc($row['created_at']) ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+        <?php else: ?>
+            <p class="text-muted">No book suggestions submitted yet. <a href="<?= site_url('reader-form') ?>">Add one here</a>.</p>
+        <?php endif; ?>
+    </div>
 </body>
 </html>
