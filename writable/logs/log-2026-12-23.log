@@ -243,3 +243,103 @@ DEBUG - 2026-12-23 16:06:16 --> Session: Class initialized using 'CodeIgniter\Se
 DEBUG - 2026-12-23 16:06:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
 DEBUG - 2026-12-23 16:06:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
 DEBUG - 2026-12-23 16:06:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-12-23 16:09:13 --> Error connecting to the database: mysqli_sql_exception: Unknown database 'intern_library_db' in C:\laragon\www\library-management-system\system\Database\MySQLi\Connection.php:218
+Stack trace:
+#0 C:\laragon\www\library-management-system\system\Database\MySQLi\Connection.php(218): mysqli->real_connect('localhost', 'root', Object(SensitiveParameterValue), 'intern_library_...', 3306, '', 0)
+#1 C:\laragon\www\library-management-system\system\Database\BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 C:\laragon\www\library-management-system\system\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\laragon\www\library-management-system\system\Database\BaseConnection.php(1734): CodeIgniter\Database\BaseConnection->query('SHOW TABLES FRO...')
+#4 C:\laragon\www\library-management-system\system\Database\BaseConnection.php(1754): CodeIgniter\Database\BaseConnection->listTables()
+#5 C:\laragon\www\library-management-system\system\Database\MigrationRunner.php(831): CodeIgniter\Database\BaseConnection->tableExists('migrations')
+#6 C:\laragon\www\library-management-system\system\Database\MigrationRunner.php(173): CodeIgniter\Database\MigrationRunner->ensureTable()
+#7 C:\laragon\www\library-management-system\system\Commands\Database\Migrate.php(89): CodeIgniter\Database\MigrationRunner->latest(NULL)
+#8 C:\laragon\www\library-management-system\system\CLI\SignalTrait.php(243): CodeIgniter\Commands\Database\Migrate::{closure:CodeIgniter\Commands\Database\Migrate::run():88}()
+#9 C:\laragon\www\library-management-system\system\Commands\Database\Migrate.php(88): CodeIgniter\Commands\Database\Migrate->withSignalsBlocked(Object(Closure))
+#10 C:\laragon\www\library-management-system\system\CLI\Commands.php(72): CodeIgniter\Commands\Database\Migrate->run(Array)
+#11 C:\laragon\www\library-management-system\system\CLI\Console.php(45): CodeIgniter\CLI\Commands->run('migrate', Array)
+#12 C:\laragon\www\library-management-system\system\Boot.php(461): CodeIgniter\CLI\Console->run()
+#13 C:\laragon\www\library-management-system\system\Boot.php(183): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+#14 C:\laragon\www\library-management-system\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#15 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: Unknown database 'intern_library_db' in C:\laragon\www\library-management-system\system\Database\MySQLi\Connection.php:255
+Stack trace:
+#0 C:\laragon\www\library-management-system\system\Database\BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 C:\laragon\www\library-management-system\system\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\laragon\www\library-management-system\system\Database\BaseConnection.php(1734): CodeIgniter\Database\BaseConnection->query('SHOW TABLES FRO...')
+#3 C:\laragon\www\library-management-system\system\Database\BaseConnection.php(1754): CodeIgniter\Database\BaseConnection->listTables()
+#4 C:\laragon\www\library-management-system\system\Database\MigrationRunner.php(831): CodeIgniter\Database\BaseConnection->tableExists('migrations')
+#5 C:\laragon\www\library-management-system\system\Database\MigrationRunner.php(173): CodeIgniter\Database\MigrationRunner->ensureTable()
+#6 C:\laragon\www\library-management-system\system\Commands\Database\Migrate.php(89): CodeIgniter\Database\MigrationRunner->latest(NULL)
+#7 C:\laragon\www\library-management-system\system\CLI\SignalTrait.php(243): CodeIgniter\Commands\Database\Migrate::{closure:CodeIgniter\Commands\Database\Migrate::run():88}()
+#8 C:\laragon\www\library-management-system\system\Commands\Database\Migrate.php(88): CodeIgniter\Commands\Database\Migrate->withSignalsBlocked(Object(Closure))
+#9 C:\laragon\www\library-management-system\system\CLI\Commands.php(72): CodeIgniter\Commands\Database\Migrate->run(Array)
+#10 C:\laragon\www\library-management-system\system\CLI\Console.php(45): CodeIgniter\CLI\Commands->run('migrate', Array)
+#11 C:\laragon\www\library-management-system\system\Boot.php(461): CodeIgniter\CLI\Console->run()
+#12 C:\laragon\www\library-management-system\system\Boot.php(183): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+#13 C:\laragon\www\library-management-system\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#14 {main}
+DEBUG - 2026-12-23 16:10:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-23 16:10:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-23 16:10:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-23 16:10:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-23 16:10:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-23 16:10:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-23 16:10:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-12-23 16:12:00 --> Error connecting to the database: mysqli_sql_exception: A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond in C:\laragon\www\library-management-system\system\Database\MySQLi\Connection.php:218
+Stack trace:
+#0 C:\laragon\www\library-management-system\system\Database\MySQLi\Connection.php(218): mysqli->real_connect('localhost', 'root', Object(SensitiveParameterValue), 'intern_library_...', 3306, '', 0)
+#1 C:\laragon\www\library-management-system\system\Database\BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 C:\laragon\www\library-management-system\system\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\laragon\www\library-management-system\system\Database\BaseConnection.php(1734): CodeIgniter\Database\BaseConnection->query('SHOW TABLES FRO...')
+#4 C:\laragon\www\library-management-system\system\Database\BaseConnection.php(1754): CodeIgniter\Database\BaseConnection->listTables()
+#5 C:\laragon\www\library-management-system\system\Database\MigrationRunner.php(831): CodeIgniter\Database\BaseConnection->tableExists('migrations')
+#6 C:\laragon\www\library-management-system\system\Database\MigrationRunner.php(705): CodeIgniter\Database\MigrationRunner->ensureTable()
+#7 C:\laragon\www\library-management-system\system\Commands\Database\MigrateStatus.php(111): CodeIgniter\Database\MigrationRunner->getHistory('')
+#8 C:\laragon\www\library-management-system\system\CLI\Commands.php(72): CodeIgniter\Commands\Database\MigrateStatus->run(Array)
+#9 C:\laragon\www\library-management-system\system\CLI\Console.php(45): CodeIgniter\CLI\Commands->run('migrate:status', Array)
+#10 C:\laragon\www\library-management-system\system\Boot.php(461): CodeIgniter\CLI\Console->run()
+#11 C:\laragon\www\library-management-system\system\Boot.php(183): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+#12 C:\laragon\www\library-management-system\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#13 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond in C:\laragon\www\library-management-system\system\Database\MySQLi\Connection.php:255
+Stack trace:
+#0 C:\laragon\www\library-management-system\system\Database\BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 C:\laragon\www\library-management-system\system\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\laragon\www\library-management-system\system\Database\BaseConnection.php(1734): CodeIgniter\Database\BaseConnection->query('SHOW TABLES FRO...')
+#3 C:\laragon\www\library-management-system\system\Database\BaseConnection.php(1754): CodeIgniter\Database\BaseConnection->listTables()
+#4 C:\laragon\www\library-management-system\system\Database\MigrationRunner.php(831): CodeIgniter\Database\BaseConnection->tableExists('migrations')
+#5 C:\laragon\www\library-management-system\system\Database\MigrationRunner.php(705): CodeIgniter\Database\MigrationRunner->ensureTable()
+#6 C:\laragon\www\library-management-system\system\Commands\Database\MigrateStatus.php(111): CodeIgniter\Database\MigrationRunner->getHistory('')
+#7 C:\laragon\www\library-management-system\system\CLI\Commands.php(72): CodeIgniter\Commands\Database\MigrateStatus->run(Array)
+#8 C:\laragon\www\library-management-system\system\CLI\Console.php(45): CodeIgniter\CLI\Commands->run('migrate:status', Array)
+#9 C:\laragon\www\library-management-system\system\Boot.php(461): CodeIgniter\CLI\Console->run()
+#10 C:\laragon\www\library-management-system\system\Boot.php(183): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+#11 C:\laragon\www\library-management-system\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#12 {main}
+CRITICAL - 2026-12-23 16:12:00 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond
+[Method: CLI, Route: migrate:status]
+in SYSTEMPATH\Database\BaseConnection.php on line 600.
+ 1 SYSTEMPATH\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseConnection.php(1734): CodeIgniter\Database\BaseConnection->query('SHOW TABLES FROM `intern_library_db_sr`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(1754): CodeIgniter\Database\BaseConnection->listTables()
+ 4 SYSTEMPATH\Database\MigrationRunner.php(831): CodeIgniter\Database\BaseConnection->tableExists('migrations')
+ 5 SYSTEMPATH\Database\MigrationRunner.php(705): CodeIgniter\Database\MigrationRunner->ensureTable()
+ 6 SYSTEMPATH\Commands\Database\MigrateStatus.php(111): CodeIgniter\Database\MigrationRunner->getHistory('')
+ 7 SYSTEMPATH\CLI\Commands.php(72): CodeIgniter\Commands\Database\MigrateStatus->run([])
+ 8 SYSTEMPATH\CLI\Console.php(45): CodeIgniter\CLI\Commands->run('migrate:status', [])
+ 9 SYSTEMPATH\Boot.php(461): CodeIgniter\CLI\Console->run()
+10 SYSTEMPATH\Boot.php(183): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+11 ROOTPATH\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+DEBUG - 2026-12-23 16:13:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-23 16:13:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-23 16:13:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-23 16:13:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-23 16:13:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-23 16:13:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-23 16:13:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-23 16:14:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-23 16:14:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-23 16:14:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.

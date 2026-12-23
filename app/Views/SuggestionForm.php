@@ -33,27 +33,43 @@
 <body>
     <h2>Suggestion Form</h2>
     <div class="suggestion">
-    <form class="row g-3" action="<?= base_url('reader-form-submit')?>" method="post">
+    <?php if (session()->getFlashdata('error')): ?>
+        <div class="alert alert-danger" role="alert">
+            <?= esc(session()->getFlashdata('error')) ?>
+        </div>
+    <?php endif; ?>
+    <?php $errors = session()->getFlashdata('errors') ?? []; ?>
+    <?php if (! empty($errors)): ?>
+        <div class="alert alert-danger" role="alert">
+            <ul class="mb-0">
+                <?php foreach ($errors as $error): ?>
+                    <li><?= esc($error) ?></li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+    <?php endif; ?>
+    <form class="row g-3" action="<?= site_url('reader-form-submit') ?>" method="post">
+  <?= csrf_field() ?>
   <div class="col-md-6">
     <label for="inputBook" class="form-label">Book Name</label>
-    <input name="book" type="text" class="form-control" id="inputBook">
+    <input name="book_name" type="text" class="form-control <?= isset($errors['book_name']) ? 'is-invalid' : '' ?>" id="inputBook" value="<?= esc(old('book_name')) ?>" required>
   </div>
   <div class="col-md-6">
     <label for="inputPublisher" class="form-label">Publisher</label>
-    <input type="text" class="form-control" id="inputPublisher">
+    <input name="book_publisher" type="text" class="form-control <?= isset($errors['book_publisher']) ? 'is-invalid' : '' ?>" id="inputPublisher" value="<?= esc(old('book_publisher')) ?>" required>
   </div>
   <div class="col-12">
     <label for="inputLang" class="form-label">Language</label>
-    <input type="text" class="form-control" id="inputLang" placeholder="Language">
+    <input name="book_language" type="text" class="form-control <?= isset($errors['book_language']) ? 'is-invalid' : '' ?>" id="inputLang" placeholder="Language" value="<?= esc(old('book_language')) ?>" required>
   </div>
   <div class="col-12">
     <label for="inputAuthor" class="form-label">Author</label>
-    <input type="text" class="form-control" id="inputAuthor" placeholder="Author name">
+    <input name="book_author" type="text" class="form-control <?= isset($errors['book_author']) ? 'is-invalid' : '' ?>" id="inputAuthor" placeholder="Author name" value="<?= esc(old('book_author')) ?>" required>
   </div>
   <div class="col-12">
     <label for="inputSuggestion" class="form-label">Suggestion</label>
     <!-- <input type="text" class="form-control" id="inputSuggestion"> -->
-    <textarea name="suggestion" class="form-control" id="inputSuggestion"></textarea>
+    <textarea name="book_suggestion" class="form-control <?= isset($errors['book_suggestion']) ? 'is-invalid' : '' ?>" id="inputSuggestion"><?= esc(old('book_suggestion')) ?></textarea>
   </div>
   
  
