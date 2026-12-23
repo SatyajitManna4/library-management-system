@@ -45,17 +45,22 @@ class AuthController extends BaseController
     public function signup()
     {
 
-        // $rules= [
-        //     'user_name' => 'required'|min_length[2]|max_length[100],
-        //     'user_email' => 'required'|min_length[8],
-        // ];
-
-
         return view('SignupView');
     }
 
     public function store()
     {
+         $rules=[
+                'user_role' => 'required|in_list[reader , librarian]',
+                'user-email' => 'required|valid_email',
+                'user_password' => 'required|min_length[6]',
+                'user_name' => 'required|alpha_space|min_length[1]|max_length[100]',
+        ];
+        if(!$this->validate($rules))
+            {
+                return redirect()->back()->withInput()->with('errors',$this->validator->getErrors());
+            }
+
         $userModel = new LibraryModel();
          $requestedRole = $this->request->getPost('user_role') ?: 'reader';
         $isLibrarianRequest = ($requestedRole === 'librarian');
@@ -71,5 +76,11 @@ class AuthController extends BaseController
             ]
         );
         return redirect()->to(base_url('/'));
+    }
+
+     public function logout()
+    {
+        session()->destroy();
+        return redirect()->to(base_url('signin'));
     }
 }

@@ -18,7 +18,7 @@
       <div class="navbar-nav">
         <a class="nav-link active" aria-current="page" href="<?= site_url('reader-form') ?>">Suggestion Form</a>
         <a class="nav-link" href="#">Status Check</a>
-        <a class="nav-link" href="#">LogOut</a>
+        <a class="nav-link" href="logout">LogOut</a>
         <!-- <a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">Disabled</a> -->
       </div>
     </div>

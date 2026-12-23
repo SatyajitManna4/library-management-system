@@ -25,6 +25,9 @@
         *{
             /* background-color: aliceblue; */
         }
+        h2{
+          text-align: center
+        }
     </style>
 </head>
 <body>

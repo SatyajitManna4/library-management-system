@@ -8,6 +8,8 @@ $routes->get('/', 'AuthController::signin');
 $routes->get('signin', 'AuthController::signin');
 $routes->post('signin','AuthController::auth');
 
+$routes->get('logout','AuthController::logout');
+
 $routes->get('signup','AuthController::signup');
 $routes->post('signup-post','AuthController::store');
 
