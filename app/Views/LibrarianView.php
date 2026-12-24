@@ -30,6 +30,16 @@
         <div class="alert alert-danger"><?= esc(session()->getFlashdata('error')) ?></div>
     <?php endif; ?>
 
+    <?php if (session()->getFlashdata('errors')): ?>
+        <div class="alert alert-danger">
+            <ul class="mb-0">
+                <?php foreach ((array) session()->getFlashdata('errors') as $err): ?>
+                    <li><?= esc($err) ?></li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+    <?php endif; ?>
+
 
 
    
@@ -56,33 +66,30 @@
         $isProcessed = ($status!== 'pending'); 
     ?>
     <tr>
-      <!-- <th scope="row">1</th> -->
-      <td><?= esc($userName[$row['user_id']]) ?? 'unknown user' ?></td>
+      <td><?= esc($userName[$row['user_id']] ?? 'unknown user') ?></td>
       <td><?= esc($row['book_name']) ?></td>
       <td><?= esc($row['book_publisher']) ?></td>
       <td><?= esc($row['book_language']) ?></td>
       <td><?= esc($row['book_author']) ?></td>
       <td><?= esc($row['book_suggestion']) ?></td>
       <td><?= esc($row['book_status']) ?></td>
-      <td></td>
-       <td>
+      <td><?= esc($row['reason'] ?? '') ?></td>
+      <td>
         <div class="d-flex gap-1">
             <form action="<?= site_url('librarian-update/'.$row['book_id']) ?>" method="post">
-                <!-- <input type="hidden"> -->
-                <button type="submit"  name="book_status" value="approved" class="btn btn-success btn-sm" <?= $isProcessed ? 'disabled' : '' ?>>Approve</button>
+                <?= csrf_field() ?>
+                <button type="submit" name="book_status" value="approved" class="btn btn-success btn-sm" <?= $isProcessed ? 'disabled' : '' ?>>Approve</button>
             </form>
 
-            <form action="<?= site_url('librarian-update/'.$row['book_id']) ?>" method="post">
-                <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#denyModal" data-book-id="<?= esc($row['book_id']) ?>" data-book-name="<?= esc($row['book_name']) ?>" <?= $isProcessed ? 'disabled' : '' ?>>
-                        Deny
-                </button>
-            </form>
+            <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#denyModal" data-book-id="<?= esc($row['book_id']) ?>" data-book-name="<?= esc($row['book_name']) ?>" <?= $isProcessed ? 'disabled' : '' ?>>
+                Deny
+            </button>
         </div>
       </td>
-
-  </tbody>
+    </tr>
   <?php endforeach; ?>
 <?php endif; ?>
+  </tbody>
 
 </table>
 
@@ -116,5 +123,28 @@
 
    
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+<script>
+    (function () {
+        const denyModal = document.getElementById('denyModal');
+        const denyForm = document.getElementById('denyForm');
+        const modalBookName = document.getElementById('modalBookName');
+        const denyReason = document.getElementById('denyReason');
+        const updateUrlBase = <?= json_encode(rtrim(site_url('librarian-update'), '/') . '/') ?>;
+
+        denyModal.addEventListener('show.bs.modal', function (event) {
+            const button = event.relatedTarget;
+            if (!button) {
+                return;
+            }
+            const bookId = button.getAttribute('data-book-id');
+            const bookName = button.getAttribute('data-book-name');
+
+            denyForm.action = updateUrlBase + encodeURIComponent(bookId);
+            modalBookName.textContent = bookName || '';
+            denyReason.value = '';
+        });
+    })();
+</script>
 </body>
 </html>

@@ -30,25 +30,29 @@ class LibrarianController extends BaseController
     {
         $session = session();
 
-        if (! $session->get('islogged_in') || ! $session->get('role_id')==2) {
+        if (! $session->get('islogged_in') || (int) $session->get('role_id') !== 2) {
             return redirect()->to(site_url('signin'))->with('error', 'Unauthorised access');
         }
 
         $rules = [
-            
-            'book_status' => 'required|in_list[pending, approved, denied]',
+            'book_status' => 'required|in_list[pending,approved,denied]',
         ];
 
         if (! $this->validate($rules)) {
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
         }
 
+        $bookStatus = trim((string) $this->request->getPost('book_status'));
+        $reason     = trim((string) $this->request->getPost('reason'));
+
+        if ($bookStatus === 'denied' && $reason === '') {
+            return redirect()->back()->withInput()->with('error', 'Reason is required when denying a suggestion.');
+        }
+
         $model = new BookSuggestionModel();
         $data = [
-            // 'book_suggestion' => trim((string) $this->request->getPost('book_suggestion')),
-            'book_status'     => trim((String) $this->request->getPost('book_status')),
-            // 'user_id'         => (int) $session->get('user_id'),
-            'reason' => trim((String) $this->request->getpost('reason')),
+            'book_status' => $bookStatus,
+            'reason'      => $bookStatus === 'denied' ? $reason : null,
         ];
 
 
