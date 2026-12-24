@@ -27,7 +27,8 @@ class BookSuggestionModel extends Model
         'user_id',
         'created_at',
         'updated_at',
-        'deleted_at'
+        'deleted_at',
+        'reason',
     ];
 
 }

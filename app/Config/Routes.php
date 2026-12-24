@@ -20,3 +20,6 @@ $routes->post('reader-form-submit','ReaderController::storeReader');
 $routes->get('reader-status','ReaderController::checkStatus');
 
 $routes->get('librarian','LibrarianController::librarian');
+$routes->post('librarian-update/(:num)','LibrarianController::updateLibrarian/$1');
+
+// $routes->post('','LibrarianController::');
