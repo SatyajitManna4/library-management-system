@@ -53,9 +53,9 @@
 
                             <div class="form-floating mb-3">
                                 <input type="email" 
-                                       name="user-email" 
-                                       class="form-control <?= isset($errors['user-email']) ? 'is-invalid' : '' ?>" 
-                                       value="<?= esc(old('user-email')) ?>" 
+                                       name="user_email" 
+                                       class="form-control <?= isset($errors['user_email']) ? 'is-invalid' : '' ?>" 
+                                       value="<?= esc(old('user_email')) ?>" 
                                        id="floatingEmail" 
                                        placeholder="name@example.com" 
                                        required>

@@ -11,7 +11,7 @@ class LibraryModel extends Model
     protected $updatedField = 'updated_at';
     protected $allowedFields = [
         'user_name',
-        'user-email',
+        'user_email',
         'user_password',
         'created_at',
         'updated_at',

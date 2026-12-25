@@ -13,8 +13,8 @@
         <div class="container">
             <a class="navbar-brand fw-bold" href="#">Library Portal | Reader</a>
             <div class="navbar-nav ms-auto align-items-center gap-2">
-                <a class="nav-link active" aria-current="page" href="<?= site_url('reader-form') ?>">Suggestion Form</a>
-                <a class="nav-link" href="#">Status Check</a>
+                <!-- <a class="nav-link active" aria-current="page" href="<?= site_url('reader-form') ?>">Suggestion Form</a> -->
+                <!-- <a class="nav-link" href="#">Status Check</a> -->
                 <a class="btn btn-outline-light btn-sm ms-2" href="<?= site_url('logout') ?>">Log Out</a>
             </div>
         </div>
@@ -23,10 +23,14 @@
     <div class="container my-5">
 
         <?php if (session()->getFlashdata('status')): ?>
-            <div class="alert alert-success shadow-sm mb-4" role="alert">
-                <?= esc(session()->getFlashdata('status')) ?>
-            </div>
-        <?php endif; ?>
+    <div style="padding: 12px 16px; background: #d4edda; color: #155724; border: 1px solid #c3e6cb; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+        <span><?= esc(session()->getFlashdata('status')) ?></span>
+        <button type="button" onclick="this.parentElement.remove()" style="background: none; border: none; font-size: 20px; font-weight: bold; cursor: pointer; color: inherit;">
+            &times;
+        </button>
+    </div>
+<?php endif; ?>
+
 
         
         <div class="card border-0 shadow-sm">

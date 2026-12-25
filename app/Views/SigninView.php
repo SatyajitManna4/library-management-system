@@ -49,15 +49,15 @@
                             <!-- Email Input -->
                             <div class="form-floating mb-3">
                                 <input type="email" 
-                                       name="user-email" 
-                                       class="form-control <?= isset($errors['user-email']) ? 'is-invalid' : '' ?>" 
-                                       value="<?= esc(old('user-email')) ?>" 
+                                       name="user_email" 
+                                       class="form-control <?= isset($errors['user_email']) ? 'is-invalid' : '' ?>" 
+                                       value="<?= esc(old('user_email')) ?>" 
                                        id="floatingInput" 
                                        placeholder="name@example.com">
                                 <label for="floatingInput">Email address</label>
-                                <?php if (isset($errors['user-email'])): ?>
+                                <?php if (isset($errors['user_email'])): ?>
                                     <div class="invalid-feedback">
-                                        <?= esc($errors['user-email']) ?>
+                                        <?= esc($errors['user_email']) ?>
                                     </div>
                                 <?php endif; ?>
                             </div>
@@ -78,12 +78,12 @@
                             </div>
 
                             <!-- Remember Me -->
-                            <div class="form-check mb-4">
+                            <!-- <div class="form-check mb-4">
                                 <input class="form-check-input" type="checkbox" value="remember-me" id="rememberMe">
                                 <label class="form-check-label text-muted small" for="rememberMe">
                                     Remember me
                                 </label>
-                            </div>
+                            </div> -->
 
                             <!-- Submit Button -->
                             <button class="w-100 btn btn-primary btn-lg fs-6 fw-medium mb-3" type="submit" id="s1">
