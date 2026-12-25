@@ -17,6 +17,7 @@ class LibraryModel extends Model
         'updated_at',
         'deleted_at',
         'role_id',
+        'confirm_password'
     ];
 
 }

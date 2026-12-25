@@ -65,11 +65,23 @@
                             <div class="form-floating mb-3">
                                 <input type="password" 
                                        name="user_password" 
+                                       value="<?= esc(old('user_password')) ?>"
                                        class="form-control <?= isset($errors['user_password']) ? 'is-invalid' : '' ?>" 
                                        id="floatingPassword" 
                                        placeholder="Password" 
                                        required>
                                 <label for="floatingPassword">Password</label>
+                            </div>
+
+                             <div class="form-floating mb-3">
+                                <input type="password" 
+                                       name="confirm_password"
+                                       value="<?= esc(old('confirm_password')) ?>" 
+                                       class="form-control <?= isset($errors['confirm_password']) ? 'is-invalid' : '' ?>" 
+                                       id="floatingPassword" 
+                                       placeholder="Password" 
+                                       required>
+                                <label for="floatingPassword">Confirm Password</label>
                             </div>
 
                             <div class="form-floating mb-4">

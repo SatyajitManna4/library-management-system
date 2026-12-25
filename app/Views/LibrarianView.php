@@ -95,7 +95,7 @@
 
 <div class="modal fade" id="denyModal" tabindex="-1" aria-labelledby="denyModalLabel" aria-hidden="true">
     <div class="modal-dialog">
-        <form id="denyForm" action="" method="post" class="modal-content">
+        <form id="denyForm" action="<?= base_url('librarian') ?>" method="post" class="modal-content">
             <?= csrf_field() ?>
             <input type="hidden" name="book_status" value="denied">
 

@@ -49,6 +49,8 @@
                                     <th scope="col">Suggestion</th>
                                     <th scope="col">Status</th>
                                     <th scope="col" class="pe-4">Submitted At</th>
+                                    <th scope="col">Reason</th>
+
                                 </tr>
                             </thead>
                             <tbody>
@@ -77,6 +79,7 @@
                                             </span>
                                         </td>
                                         <td class="pe-4 text-muted small"><?= esc($row['created_at']) ?></td>
+                                        <td><?= esc($row['reason']) ?></td>
                                     </tr>
                                 <?php endforeach; ?>
                             </tbody>
